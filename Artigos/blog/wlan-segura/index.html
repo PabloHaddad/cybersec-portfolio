@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Criação de uma WLAN Segura: Conceitos e Práticas Essenciais - ArtigTech</title>
+
+    <!-- Favicon corrigido para profundidade 4 -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/images/profile/favicon_at.svg">
+    <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/images/profile/favicon_at.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts Premium para Design AAA -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              fontFamily: {
+                sans: ['Geist', 'sans-serif'],
+                display: ['Space Grotesk', 'sans-serif'],
+                mono: ['Fira Code', 'monospace']
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        body {
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            background-color: #fff;
+            font-family: Geist, sans-serif
+        }
+
+        .article-content {
+            color: #334155;
+            font-size: 1.125rem;
+            line-height: 1.85
+        }
+
+        .article-content p {
+            text-align: justify;
+            margin-top: 0;
+            margin-bottom: 1.75rem
+        }
+
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            color: #0f172a;
+            letter-spacing: -.02em;
+            font-family: Space Grotesk, sans-serif;
+            font-weight: 700;
+            line-height: 1.3
+        }
+
+        .article-content h2 {
+            border-left: 4px solid #3b82f6;
+            margin-top: 3rem;
+            margin-bottom: 1.25rem;
+            padding-left: 1rem;
+            font-size: 1.75rem
+        }
+
+        .article-content h3 {
+            margin-top: 2.25rem;
+            margin-bottom: 1rem;
+            font-size: 1.35rem
+        }
+
+        .article-content strong {
+            color: #0f172a;
+            font-weight: 600
+        }
+
+        .article-content em {
+            color: #475569;
+            font-style: italic
+        }
+
+        .article-content hr {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 3rem 0
+        }
+
+        .article-content ul {
+            margin-bottom: 1.75rem;
+            padding-left: 1.5rem;
+            list-style-type: none
+        }
+
+        .article-content ul li {
+            margin-bottom: .625rem;
+            padding-left: .5rem;
+            position: relative
+        }
+
+        .article-content ul li:before {
+            content: "•";
+            color: #3b82f6;
+            font-size: 1.2rem;
+            font-weight: 700;
+            position: absolute;
+            top: -.05rem;
+            left: -1rem
+        }
+
+        .article-content pre {
+            color: #f8fafc;
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: .75rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            font-family: Fira Code, monospace;
+            font-size: .95rem;
+            overflow-x: auto;
+            box-shadow: 0 4px 6px -1px #0000001a
+        }
+
+        .article-content code {
+            color: #df1b57;
+            background-color: #f1f5f9;
+            border-radius: .375rem;
+            padding: .2rem .45rem;
+            font-family: Fira Code, monospace;
+            font-size: .9em;
+            font-weight: 500
+        }
+
+        .article-content pre code {
+            color: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            background-color: #0000;
+            border-radius: 0;
+            padding: 0
+        }
+
+        .article-content blockquote {
+            color: #475569;
+            border-left: 4px solid #cbd5e1;
+            margin: 2rem 0;
+            padding-left: 1.5rem;
+            font-style: italic
+        }
+
+        .article-content a {
+            color: #2563eb;
+            text-underline-offset: 4px;
+            font-weight: 500;
+            text-decoration: underline;
+            transition: color .2s
+        }
+
+        .article-content a:hover {
+            color: #1d4ed8
+        }
+
+        .bibliography-section {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            border-radius: .75rem;
+            margin-top: 3.5rem;
+            padding: 2.25rem;
+            box-shadow: 0 4px 6px -1px #00000005
+        }
+
+        .bibliography-section h2 {
+            border-left: none;
+            align-items: center;
+            gap: .5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            padding-left: 0;
+            font-size: 1.5rem;
+            display: flex
+        }
+
+        .bibliography-section ul {
+            margin-bottom: 0;
+            padding-left: 0;
+            list-style-type: none
+        }
+
+        .bibliography-section ul li {
+            color: #475569;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            padding-left: 0;
+            font-size: 1rem;
+            line-height: 1.6;
+            position: relative
+        }
+
+        .bibliography-section ul li:before {
+            display: none
+        }
+
+        .bibliography-section ul li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0
+        }
+
+        .bibliography-section a {
+            color: #2563eb;
+            border-bottom: 1px dashed #2563eb;
+            align-items: center;
+            text-decoration: none;
+            transition: all .2s;
+            display: inline-flex
+        }
+
+        .bibliography-section a:hover {
+            color: #1d4ed8;
+            border-bottom-style: solid
+        }
+
+        .bibliography-section a:after {
+            content: "";
+            vertical-align: middle;
+            opacity: .85;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%232563eb\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3\"/></svg>");
+            background-size: contain;
+            width: 12px;
+            height: 12px;
+            margin-left: 4px;
+            transition: transform .2s;
+            display: inline-block
+        }
+
+        .bibliography-section a:hover:after {
+            transform: translate(1px, -1px)
+        }
+    </style>
+</head>
+<body class="selection:bg-blue-100 selection:text-blue-950">
+
+    <!-- Barra de Progresso de Leitura (Scroll Progress) -->
+    <div class="fixed top-0 left-0 w-full h-[4px] bg-gray-100 z-[9999] dark:bg-slate-800">
+        <div id="scroll-progress" class="h-full bg-gradient-to-r from-blue-600 via-cyan-400 to-emerald-400 w-0 transition-all duration-100 ease-out"></div>
+    </div>
+
+    <!-- Navegação Superior (Header Fixo) -->
+    <nav class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-[760px] mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../../index.html" class="flex items-center gap-2 text-gray-500 hover:text-slate-900 transition-all group">
+                <span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+                <span class="font-bold text-xs uppercase tracking-widest font-display">Voltar aos Artigos</span>
+            </a>
+            <a href="../../index.html" class="font-display font-bold text-lg tracking-tighter hover:opacity-85 transition-opacity">
+                <span class="text-gray-400">Artig</span><span class="text-blue-600">Tech</span>
+            </a>
+            <a href="../../../index.html" class="border border-slate-200 bg-white text-slate-800 font-bold px-4 py-1.5 rounded-full hover:border-slate-800 hover:bg-slate-900 hover:text-white transition-all duration-300 uppercase tracking-widest text-[10px]">
+                Sobre o Autor
+            </a>
+        </div>
+    </nav>
+
+    <!-- Área de Conteúdo Principal -->
+    <main class="max-w-[760px] mx-auto px-6 py-12 md:py-16">
+        
+        <!-- Cabeçalho do Artigo -->
+        <header class="mb-10">
+            <!-- Tags / Categoria -->
+            <div class="mb-6 flex flex-wrap gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1 rounded-full">Redes Sem Fio</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1 rounded-full">Segurança</span>
+            </div>
+
+            <!-- Título Principal (H1) -->
+            <h1 class="text-3xl md:text-5.5xl font-display font-bold leading-tight text-slate-900 mb-6 tracking-tight">Criação de uma WLAN Segura: Conceitos e Práticas Essenciais</h1>
+            
+            <!-- Descrição/Subtítulo -->
+            <p class="text-lg md:text-xl text-slate-500 leading-relaxed font-light mb-8">Compreendendo o funcionamento do Wi-Fi e como blindar sua infraestrutura corporativa contra ameaças modernas.</p>
+            
+            <!-- Metadados do Autor e Artigo -->
+            <div class="flex items-center gap-4 border-t border-b border-slate-100 py-5">
+                <div class="relative">
+                    <img src="../../../assets/images/profile/perfil-port.jpg" alt="Pablo Eduardo" class="w-12 h-12 rounded-full object-cover shadow-sm border border-slate-100">
+                    <div class="absolute -bottom-0.5 -right-0.5 bg-white rounded-full p-0.5 shadow-sm">
+                        <svg class="w-[14px] h-[14px] text-[#0095f6] fill-current" viewBox="0 0 24 24"><path d="M12.003 2.001a1.998 1.998 0 0 1 1.414.586l1.243 1.243a1 1 0 0 0 .707.293h1.758a2 2 0 0 1 2 2v1.758a1 1 0 0 0 .293.707l1.243 1.243a2 2 0 0 1 0 2.828l-1.243 1.243a1 1 0 0 0-.293.707v1.758a2 2 0 0 1-2 2h-1.758a1 1 0 0 0-.707.293l-1.243 1.243a2 2 0 0 1-2.828 0l-1.243-1.243a1 1 0 0 0-.707-.293H7.417a2 2 0 0 1-2-2v-1.758a1 1 0 0 0-.293-.707L3.88 13.673a2 2 0 0 1 0-2.828l1.243-1.243a1 1 0 0 0 .293-.707V7.129a2 2 0 0 1 2-2h1.758a1 1 0 0 0 .707-.293l1.243-1.243a1.998 1.998 0 0 1 1.414-.586zM9.95 14.25l-2.65-2.65-1.4 1.4 4.05 4.05 8.1-8.1-1.4-1.4-6.7 6.7z"></path></svg>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <p class="font-bold text-sm text-slate-800 flex items-center gap-1 leading-none mb-1">Pablo Eduardo</p>
+                    <p class="text-xs text-slate-500 font-medium leading-none">Especialista em Redes & CyberSec</p>
+                </div>
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs text-slate-500 font-medium mb-1">Publicado em</p>
+                    <p class="font-bold text-xs text-slate-800 leading-none">16 de Agosto, 2026</p>
+                </div>
+                <div class="w-[1px] h-8 bg-slate-200 hidden sm:block"></div>
+                <div class="text-right">
+                    <p class="text-xs text-slate-500 font-medium mb-1">Tempo de leitura</p>
+                    <p class="font-bold text-xs text-blue-600 leading-none flex items-center gap-1 justify-end">
+                        <span class="material-symbols-outlined text-[14px]">auto_stories</span>
+                        16 min de leitura
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Banner Imagem Premium -->
+        <div class="mb-12">
+            <div class="overflow-hidden rounded-2xl border border-slate-100 shadow-lg mb-2">
+                <img src="../../../assets/images/projects/wlan_segura_banner.jpg" alt="Criação de uma WLAN Segura" class="w-full h-auto max-h-[400px] object-cover object-center aspect-[16/9] hover:scale-[1.01] transition-transform duration-500">
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium text-center italic tracking-wide">Créditos: Imagem gerada por IA</p>
+        </div>
+
+        <!-- Corpo do Artigo Renderizado pelo Markdown -->
+        <article class="article-content">
+            <h2 id="o-que-e-wlan">O que é uma WLAN?</h2>
+            <p>Uma <strong>WLAN</strong> (Wireless Local Area Network), ou Rede Local Sem Fio, é uma rede de computadores que liga dois ou mais dispositivos utilizando comunicação sem fios para formar uma rede de área local dentro de uma área limitada, como uma casa, escola, laboratório de informática ou edifício de escritórios. Isso proporciona aos usuários a capacidade de se moverem dentro da área de cobertura da rede e, ainda assim, permanecerem conectados.</p>
+            <p>Diferente de uma LAN tradicional (Local Area Network) que depende fundamentalmente de cabos físicos Ethernet para conectar os dispositivos, a WLAN substitui os fios por ondas de rádio.</p>
+
+            <h2 id="como-funciona">Como Funciona a Tecnologia?</h2>
+            <p>O coração de uma rede sem fio é o <strong>Ponto de Acesso (Access Point - AP)</strong>. Ele funciona como uma ponte entre a rede cabeada e os dispositivos móveis. A comunicação ocorre da seguinte forma:</p>
+            <ul>
+                <li>O adaptador de rede sem fio do computador traduz os dados digitais num sinal de rádio e transmite-os através de uma antena.</li>
+                <li>O roteador sem fio recebe o sinal e decodifica-o. Ele então envia a informação para a Internet (ou para o servidor local) através de uma conexão física com a rede.</li>
+                <li>O processo também funciona de forma inversa, recebendo dados da internet, convertendo em ondas de rádio e enviando de volta aos dispositivos móveis.</li>
+            </ul>
+            <p>A grande maioria das WLANs opera nas frequências de rádio de 2.4 GHz ou 5 GHz, utilizando os padrões da família IEEE 802.11, mais popularmente conhecidos como Wi-Fi.</p>
+
+            <h2 id="porque-precisamos">Por que precisamos das Redes Sem Fio?</h2>
+            <p>Na era digital moderna, a mobilidade não é um luxo, mas uma necessidade absoluta. Algumas das principais vantagens que impulsionaram a adoção em massa das WLANs incluem:</p>
+            <ul>
+                <li><strong>Mobilidade Contínua:</strong> Permite que funcionários transitem pelas dependências da empresa mantendo-se produtivos em smartphones e laptops.</li>
+                <li><strong>Flexibilidade de Instalação:</strong> Em locais históricos ou edifícios onde passar novos cabos seria oneroso ou arquitetonicamente inviável, o Wi-Fi é a solução.</li>
+                <li><strong>Redução de Custos com Infraestrutura:</strong> Economia drástica na compra e instalação de cabos UTP, conduítes e calhas de distribuição.</li>
+                <li><strong>Escalabilidade Rápida:</strong> Adicionar novos usuários à rede não exige a instalação de novos pontos de rede física, simplificando expansões e readaptações do ambiente.</li>
+            </ul>
+
+            <h2 id="porque-proteger">Por que proteger uma WLAN é Crítico?</h2>
+            <p>Se as vantagens são grandes, os riscos são proporcionais. Na infraestrutura cabeada, um invasor precisaria romper a segurança física do prédio para se conectar na rede da empresa. <strong>Nas redes sem fio, as ondas de rádio não respeitam as paredes do seu escritório.</strong></p>
+            <p>Isso significa que qualquer pessoa sentada em um carro no estacionamento da empresa ou em um prédio vizinho pode capturar os pacotes que trafegam pelo ar se não houver uma criptografia robusta. A falta de proteção pode levar a:</p>
+            <ul>
+                <li><strong>Sniffing (Interceptação):</strong> Roubo de senhas, e-mails e dados corporativos interceptados em pleno voo.</li>
+                <li><strong>Acesso Não Autorizado:</strong> Intrusos usando a rede para fins ilícitos, deixando a responsabilidade legal para a empresa.</li>
+                <li><strong>Ataques Man-in-the-Middle e Evil Twin:</strong> Atacantes clonando o Access Point para enganar funcionários e roubar credenciais vitais de acesso corporativo.</li>
+            </ul>
+
+            <h2 id="como-proteger">Como Proteger: Melhores Práticas</h2>
+            <p>Proteger a WLAN corporativa exige uma abordagem em camadas, não apenas uma simples senha. Os gestores e engenheiros de rede devem adotar as seguintes práticas:</p>
+            
+            <h3>1. Criptografia Forte e Atualizada</h3>
+            <p>Abandone sumariamente padrões obsoletos como WEP e WPA. Atualmente, o <strong>WPA3 (Wi-Fi Protected Access 3)</strong> é o protocolo padrão da indústria, oferecendo criptografia avançada que mitiga ataques de força bruta. Se o WPA3 não for suportado por dispositivos antigos essenciais, o <strong>WPA2-AES</strong> é o mínimo aceitável.</p>
+            
+            <h3>2. Autenticação Corporativa (802.1X / WPA-Enterprise)</h3>
+            <p>Em vez de uma senha única que todo mundo conhece (o que chamamos de Pre-Shared Key - PSK), utilize uma infraestrutura baseada no protocolo IEEE 802.1X integrado a um servidor RADIUS. Com isso, <strong>cada funcionário entra na rede usando seu próprio usuário e senha</strong> de domínio corporativo, e o acesso é revogado imediatamente após o desligamento do colaborador, sem precisar mudar a senha do Wi-Fi para os demais.</p>
+            
+            <h3>3. Isolamento e Segmentação de Tráfego</h3>
+            <p>Nunca coloque todos os dispositivos na mesma rede lógica. Use <strong>VLANs (Virtual Local Area Networks)</strong> para segmentar a rede:</p>
+            <ul>
+                <li>Crie uma rede exclusiva e limitada apenas para Visitantes.</li>
+                <li>Separe os dispositivos IoT (câmeras, TVs smart, sensores) em uma VLAN restrita, pois são notoriamente inseguros e vulneráveis.</li>
+                <li>Mantenha o tráfego administrativo isolado.</li>
+            </ul>
+
+            <h3>4. Ocultação do SSID e Filtragem de MAC (Uso Secundário)</h3>
+            <p>Esconder o nome da rede (SSID) e permitir apenas endereços MAC específicos não garantem segurança contra atacantes avançados, pois esses dados são facilmente forjados ou capturados. No entanto, adicionam uma <em>camada de obscuridade</em> que evita tentativas de conexão aleatórias por curiosos, reduzindo o "ruído" nos logs de segurança.</p>
+            
+            <p>Concluindo, o desenho de uma rede Wi-Fi requer planejamento minucioso para balancear a máxima comodidade para os usuários e o mais alto rigor de segurança. Na gestão de infraestrutura, ignorar a governança do meio físico (neste caso, o ar) é deixar as portas abertas da companhia para o mundo exterior.</p>
+
+            <hr>
+
+            <h2 id="referencias-bibliograficas-e-material-de-apoio" class="bibliography-section">Referências Bibliográficas e Material de Apoio</h2>
+            <div class="bibliography-section" style="margin-top: 0; padding-top: 0; box-shadow: none; background-color: transparent; border: none;">
+                <p>Este artigo técnico foi estruturado a partir de metodologias e conceitos consolidados em literatura técnica de redes e infraestrutura. Para o aprofundamento nos tópicos abordados, recomendamos a leitura das seguintes obras e normas de referência:</p>
+                <ul>
+                    <li><strong>Antonio Eduardo.</strong> <em>Fundamentos de Redes de Computadores: Teoria e Prática</em>. <a href="https://www.amazon.com.br/Redes-computadores-teoria-pr%C3%A1tica-Inform%C3%A1tica-ebook/dp/B09CV95SRH">Recomendação de Leitura Especializada</a>.</li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <!-- Rodapé Sóbrio -->
+    <footer class="bg-slate-50 border-t border-slate-200 py-12 text-center text-slate-400 text-xs mt-20">
+        <div class="max-w-[760px] mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2026 ArtigTech • Pablo Eduardo. Todos os direitos reservados.</p>
+            <a href="../../index.html" class="font-bold text-blue-600 hover:text-blue-800 transition-colors uppercase tracking-wider text-[10px]">
+                Voltar aos Artigos
+            </a>
+        </div>
+    </footer>
+
+    <!-- Script de Performance para a Barra de Progresso de Leitura -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.getElementById('scroll-progress');
+            let ticking = false;
+
+            const updateProgress = () => {
+                const winScroll = window.scrollY || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                progressBar.style.width = scrolled + '%';
+                ticking = false;
+            };
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateProgress);
+                    ticking = true;
+                }
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>
